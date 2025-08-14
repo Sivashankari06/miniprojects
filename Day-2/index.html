@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+<style>
+
+    @font-face{
+    font-family:'digital-clock-font';
+    src: url('./digital-7/digital-7\ \(mono\).ttf');
+    }
+
+    #clock{
+        background: #ffffff;
+        text-align: center;
+        font-size: 200px;
+        padding: 100px;
+        margin: 50px;
+        border-radius: 50px;
+        box-shadow: 0px 20px 30px 15px #e0e0e0;
+        font-family: "digital-clock-font";
+        color: #efefef;
+    }
+</style>
+</head>
+<body>
+    <!-- <h1>Current Time:</h1> -->
+<div id="clock"></div>
+    <script>
+    function updateClock() {
+        let now = new Date();
+        let hours = now.getHours().toString().padStart(2, '0');
+        let minutes = now.getMinutes().toString().padStart(2, '0');
+        let seconds = now.getSeconds().toString().padStart(2, '0');
+        
+        document.getElementById('clock').textContent = 
+            `${hours}:${minutes}:${seconds}`;
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+
+    // Call once to avoid 1 second delay
+    updateClock();
+</script>
+
+</body>
+</html>
